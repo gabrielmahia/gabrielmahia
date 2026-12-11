@@ -13,7 +13,7 @@
 
 ---
 
-> *Kenyan diaspora engineer building coordination infrastructure for East Africa — reducing opacity, enabling coordination, amplifying agency in under-resourced systems.*
+> *Systems analyst building open coordination tools for East Africa: 33 MCP servers, M-PESA payments a person confirms, Swahili AI evaluation. Virginia.*
 
 > Writing, research and the rest of my work: [gabrielmahia.com](https://www.gabrielmahia.com)
 
