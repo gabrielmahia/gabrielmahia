@@ -23,6 +23,8 @@
 - **[mpesa-mcp](https://github.com/gabrielmahia/mpesa-mcp)**: M-PESA (Daraja) for AI agents, with a person confirming every payment through the client, per-payment and per-session limits, and an allowlist. Released and tested. No live payment has been made through it. Separately, its Python Daraja SDK, [daraja-v3](https://github.com/gabrielmahia/mpesa-python), has merged two bug-fix pull requests from an outside developer who reported finding the bugs while running it against the live Daraja API.
 - **Live public data for agents**: twelve MCP servers with opt-in tools that answer from free authoritative sources (World Bank, IMF, the DHS health surveys (run by ICF with USAID funding), Copernicus GloFAS, Open-Meteo, EU JRC PVGIS, WFP), each naming its source and returning an error rather than a guess when a service is down. Released and tested.
 - **Swahili speech-recognition evaluation**: nine recognisers on Kenyan Swahili, scored for words and for spoken numbers, with licences checked and negative results kept. Research.
+- **[floodwatch-kenya](https://github.com/gabrielmahia/floodwatch-kenya)**: flood-risk dashboard for Kenya with live rainfall forecasts (Open-Meteo), county mapping, and NDMA alerts when NDMA's feed is up. Prototype.
+- **[hela](https://github.com/gabrielmahia/hela)**: chama finance coordination: M-Pesa contribution tracking, rotating loans and member governance. Prototype.
 - **[nairobi-stack](https://github.com/gabrielmahia/nairobi-stack)**: the catalogue of everything else, with each project's status.
 
 ## What the work covers
@@ -45,7 +47,7 @@ Maturity labels mean: *released and tested* = published, with tests and passing 
 
 **When 300 Kimi agent swarms show up in Nairobi, the tool layer is already ready.**
 
-Agent swarms are useful in proportion to the quality of their domain tools. The 30-server East Africa coordination stack is the structured API layer that makes AI agents actually work for Kenya's institutional landscape — not web-searched guesses, structured tool calls.
+Agent swarms are useful in proportion to the quality of their domain tools. The 33-server East Africa coordination stack is the structured API layer that makes AI agents actually work for Kenya's institutional landscape — not web-searched guesses, structured tool calls.
 
 ---
 
@@ -63,6 +65,12 @@ Agent swarms are useful in proportion to the quality of their domain tools. The 
 
 ## MCP Servers — Coordination Infrastructure
 
+33 servers, each published on PyPI and listed in the MCP Registry. Treat them as **experimental reference implementations**: each README says which data is live, public or simulated. The health servers give general information only, not medical advice. The flagships are listed under *Start here* above.
+
+<details>
+<summary>Show all 33 servers</summary>
+
+
 ### Economic Layer (10)
 | Server | Domain | PyPI |
 |--------|--------|------|
@@ -72,9 +80,9 @@ Agent swarms are useful in proportion to the quality of their domain tools. The 
 | [soko-mcp](https://github.com/gabrielmahia/soko-mcp) | Commodity markets | ✅ |
 | [sifa-mcp](https://github.com/gabrielmahia/sifa-mcp) | Reputation/trust | ✅ |
 | [remit-mcp](https://github.com/gabrielmahia/remit-mcp) | Remittance corridors | ✅ |
-| [kra-mcp](https://github.com/gabrielmahia/kra-mcp) | Tax compliance (≈ TurboTax) | ✅ |
-| [faida-mcp](https://github.com/gabrielmahia/faida-mcp) | Capital markets (≈ Fidelity) | ✅ |
-| [familia-mcp](https://github.com/gabrielmahia/familia-mcp) | Family law & inheritance (≈ LegalZoom) | ✅ |
+| [kra-mcp](https://github.com/gabrielmahia/kra-mcp) | Tax compliance | ✅ |
+| [faida-mcp](https://github.com/gabrielmahia/faida-mcp) | Capital markets | ✅ |
+| [familia-mcp](https://github.com/gabrielmahia/familia-mcp) | Family law & inheritance | ✅ |
 | [diaspora-mcp](https://github.com/gabrielmahia/diaspora-mcp) | Full diaspora lifecycle | ✅ |
 
 ### Physical Infrastructure (4)
@@ -85,20 +93,22 @@ Agent swarms are useful in proportion to the quality of their domain tools. The 
 | [usafiri-mcp](https://github.com/gabrielmahia/usafiri-mcp) | Transport / NTSA | ✅ |
 | [ardhi-mcp](https://github.com/gabrielmahia/ardhi-mcp) | Land administration | ✅ |
 
-### Social Infrastructure (9)
+### Social Infrastructure (11)
 | Server | Domain | PyPI |
 |--------|--------|------|
 | [afya-mcp](https://github.com/gabrielmahia/afya-mcp) | Health / SHA (SHIF) | ✅ |
-| [afya-ya-akili-mcp](https://github.com/gabrielmahia/afya-ya-akili-mcp) | Mental health (≈ BetterHelp) | ✅ |
+| [afya-ya-akili-mcp](https://github.com/gabrielmahia/afya-ya-akili-mcp) | Mental-health services and rights information | ✅ |
+| [kenya-health-mcp](https://github.com/gabrielmahia/kenya-health-mcp) | Health facilities and rights (EN/SW) | ✅ |
+| [swahili-health-mcp](https://github.com/gabrielmahia/swahili-health-mcp) | Health indicators via DHIS2 | ✅ |
 | [elimu-mcp](https://github.com/gabrielmahia/elimu-mcp) | Education / HELB | ✅ |
 | [kazi-mcp](https://github.com/gabrielmahia/kazi-mcp) | Labor market | ✅ |
-| [haki-ya-kazi-mcp](https://github.com/gabrielmahia/haki-ya-kazi-mcp) | Labour rights (≈ ACAS) | ✅ |
-| [kilimo-mcp](https://github.com/gabrielmahia/kilimo-mcp) | Precision agriculture (≈ Climate Corp) | ✅ |
+| [haki-ya-kazi-mcp](https://github.com/gabrielmahia/haki-ya-kazi-mcp) | Labour rights | ✅ |
+| [kilimo-mcp](https://github.com/gabrielmahia/kilimo-mcp) | Precision agriculture | ✅ |
 | [jumuia-mcp](https://github.com/gabrielmahia/jumuia-mcp) | SACCOs & chamas | ✅ |
 | [church-mcp](https://github.com/gabrielmahia/church-mcp) | Community/religious institutions | ✅ |
 | [tafsiri-mcp](https://github.com/gabrielmahia/tafsiri-mcp) | Translation (Swahili, Kikuyu, Luo) | ✅ |
 
-### Civic / Governance Layer (5)
+### Civic / Governance Layer (6)
 | Server | Domain | PyPI |
 |--------|--------|------|
 | [nyumba-mcp](https://github.com/gabrielmahia/nyumba-mcp) | Housing | ✅ |
@@ -106,12 +116,16 @@ Agent swarms are useful in proportion to the quality of their domain tools. The 
 | [mazingira-mcp](https://github.com/gabrielmahia/mazingira-mcp) | Environment / NEMA | ✅ |
 | [county-mcp](https://github.com/gabrielmahia/county-mcp) | Kenya 47 counties | ✅ |
 | [historia-mcp](https://github.com/gabrielmahia/historia-mcp) | Historical archives | ✅ |
+| [fomu-mcp](https://github.com/gabrielmahia/fomu-mcp) | Government forms | ✅ |
 
-### Foundation Layer (2)
+### Foundation Layer (2 servers + SDK)
 | Server | Domain | PyPI |
 |--------|--------|------|
-| [civic-agent-kit](https://github.com/gabrielmahia/civic-agent-kit) | Unified civic SDK | ✅ |
+| [decision-intelligence-mcp](https://github.com/gabrielmahia/decision-intelligence-mcp) | Decision support | ✅ |
+| [civic-agent-kit](https://github.com/gabrielmahia/civic-agent-kit) | Unified civic SDK (library, not a server) | ✅ |
 | [offline-mcp](https://github.com/gabrielmahia/offline-mcp) | Local AI inference (Ollama) | ✅ |
+
+</details>
 
 ---
 
@@ -128,8 +142,8 @@ Agent swarms are useful in proportion to the quality of their domain tools. The 
 📦 [PyPI](https://pypi.org/user/gmahia/) — gmahia  
 📊 [Kaggle](https://www.kaggle.com/gmahia) — @gmahia  
 📝 [Dev.to](https://dev.to/gabrielmahia) — @gabrielmahia  
-⚡ [Glama](https://glama.ai/mcp/servers?query=author%3Agabrielmahia) — 30+ servers  
-🧭 [MCP Registry](https://registry.modelcontextprotocol.io/?search=io.github.gabrielmahia) — 30+ servers  
+⚡ [Glama](https://glama.ai/mcp/servers?query=author%3Agabrielmahia) — 33 servers  
+🧭 [MCP Registry](https://registry.modelcontextprotocol.io/?search=io.github.gabrielmahia) — 33 servers  
 
 ---
 
